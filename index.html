@@ -84,6 +84,13 @@
             overflow: visible !important;
             text-overflow: clip !important;
         }
+
+        /* Signature cocktails */
+        .sig-head { text-align: center; padding: 18px 12px 4px; border-top: 1px solid rgba(197,160,89,.35); border-bottom: 1px solid rgba(197,160,89,.35); background: radial-gradient(ellipse at top, rgba(197,160,89,.14), transparent 70%); }
+        .sig-card { position: relative; background: linear-gradient(160deg, #2b1f13 0%, #1d1510 55%, #17110e 100%); border: 1px solid rgba(197,160,89,.55); border-radius: 16px; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(241,217,168,.08); }
+        .sig-price { flex-shrink: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 16px; color: #110d0b; background: #c5a059; border-radius: 999px; padding: 2px 10px; }
+        .sig-chip { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; line-height: 1.2; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+        body.paper .sig-head { background: radial-gradient(ellipse at top, rgba(197,160,89,.22), transparent 70%); }
     </style>
 </head>
 <body class="bg-[#110d0b] text-[#ede7df] min-h-screen pb-24 selection:bg-[#c5a059]/30">
@@ -130,6 +137,7 @@
             <!-- Scrollable Category Tabs Bar -->
             <nav id="category-bar" class="flex space-x-1.5 overflow-x-auto no-scrollbar py-1 scroll-smooth">
                 <button onclick="scrollToSection('sec-guide')" class="nav-pill active flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#c5a059] text-[#110d0b] transition-all" data-sec="sec-guide" data-kor="가이드" data-eng="Guide">가이드</button>
+                <button onclick="scrollToSection('sec-signature')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-signature" data-kor="★ 시그니처" data-eng="★ Signatures">★ 시그니처</button>
                 <button onclick="scrollToSection('sec-flight')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-flight" data-kor="테이스팅 플라이트" data-eng="Tasting Flights">테이스팅 플라이트</button>
                 <button onclick="scrollToSection('sec-speyside')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-speyside" data-kor="스페이사이드" data-eng="Speyside">스페이사이드</button>
                 <button onclick="scrollToSection('sec-highland')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-highland" data-kor="하이랜드&아일랜즈" data-eng="Highlands & Islands">하이랜드&아일랜즈</button>
@@ -137,7 +145,7 @@
                 <button onclick="scrollToSection('sec-world')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-world" data-kor="월드&블렌디드" data-eng="World & Blended">월드&블렌디드</button>
                 <button onclick="scrollToSection('sec-bourbon')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-bourbon" data-kor="버번&스피릿" data-eng="Bourbon & Spirits">버번&스피릿</button>
                 <button onclick="scrollToSection('sec-cocktail-classic')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-cocktail-classic" data-kor="정통 클래식 칵테일" data-eng="Classic Cocktails">정통 클래식 칵테일</button>
-                <button onclick="scrollToSection('sec-cocktail-casual')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-cocktail-casual" data-kor="시그니처&와인" data-eng="Signatures & Wine">시그니처&와인</button>
+                <button onclick="scrollToSection('sec-cocktail-casual')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-cocktail-casual" data-kor="캐주얼&와인" data-eng="Casual & Wine">캐주얼&와인</button>
             </nav>
         </div>
     </header>
@@ -145,6 +153,8 @@
     <!-- Main Content Container (Fluid Vertical Flow) -->
     <main class="max-w-md mx-auto px-4 pt-4 space-y-8">
 
+
+        <p id="search-empty" class="hidden text-center text-sm text-zinc-400 py-6" data-kor="찾는 메뉴가 없습니다. 직원에게 물어봐 주세요." data-eng="No matching drinks. Please ask our staff.">찾는 메뉴가 없습니다. 직원에게 물어봐 주세요.</p>
         <!-- ================= 1. STANDARD GUIDE ================= -->
         <section id="sec-guide" class="menu-section">
             <div class="bg-gradient-to-br from-[#1a1412] to-[#140f0e] border border-[#c5a059]/30 rounded-2xl p-5 shadow-lg relative overflow-hidden">
@@ -155,6 +165,10 @@
                 </div>
 
                 <div class="space-y-2 text-xs text-[#cfc7be] leading-relaxed">
+                    <p class="flex items-start">
+                        <span class="text-[#c5a059] mr-2">∙</span>
+                        <span data-kor="가격 단위는 <strong>만 원</strong>입니다 <span class='text-zinc-500 text-[11px]'>(예: 1.6 = 16,000원)</span>" data-eng="Prices are in <strong>10,000 KRW</strong> <span class='text-zinc-500 text-[11px]'>(e.g. 1.6 = 16,000 KRW)</span>">가격 단위는 <strong>만 원</strong>입니다 <span class='text-zinc-500 text-[11px]'>(예: 1.6 = 16,000원)</span></span>
+                    </p>
                     <p class="flex items-start">
                         <span class="text-[#c5a059] mr-2">∙</span>
                         <span data-kor="모든 위스키 <strong>40ml</strong> 서브 <span class='text-zinc-500 text-[11px]'>(일부 제외)</span>" data-eng="All whiskies served in <strong>40ml</strong> pours <span class='text-zinc-500 text-[11px]'>(some exceptions apply)</span>">모든 위스키 <strong>40ml</strong> 서브 <span class='text-zinc-500 text-[11px]'>(일부 제외)</span></span>
@@ -177,6 +191,102 @@
             </div>
         </section>
 
+
+        <!-- ================= SIGNATURES (featured) ================= -->
+        <section id="sec-signature" class="menu-section">
+            <div class="sig-head">
+                <p class="text-[10px] font-bold tracking-[0.3em] text-[#c5a059] uppercase font-brand">Donggul Original</p>
+                <h2 class="font-gowun text-2xl font-bold text-[#f1d9a8] mt-1" data-kor="동굴 시그니처 칵테일" data-eng="Donggul Signature Cocktails">동굴 시그니처 칵테일</h2>
+                <p class="text-xs text-zinc-400 mt-1 font-gowun" data-kor="여기 아니면 못 마십니다" data-eng="You won’t find these anywhere else">여기 아니면 못 마십니다</p>
+            </div>
+            <div class="space-y-3 mt-4">
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="동굴" data-eng="Donggul">동굴</h3>
+                            <span class="sig-price">1.6</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="새콤달콤" data-eng="Sweet & sour">새콤달콤</span><span class="sig-chip border bg-rose-950/70 text-rose-300 border-rose-500/40" data-kor="고도수" data-eng="High proof">고도수</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="새콤달콤해서 쑥 들어갔는데, 생각보다 깊습니다. 동굴이니까요" data-eng="Sweet and sour, so it goes down easy. Then it gets deep. It’s a cave, after all.">새콤달콤해서 쑥 들어갔는데, 생각보다 깊습니다. 동굴이니까요</p>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        <p class="text-[11px] font-bold tracking-widest text-[#c5a059] uppercase font-brand mb-1" data-kor="ZECRET SERIES" data-eng="ZECRET SERIES">ZECRET SERIES</p>
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="Zecret" data-eng="Zecret">Zecret</h3>
+                            <span class="sig-price">1.6</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="사과" data-eng="Apple">사과</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="레시피는 민지님만 압니다. 사과 빼곤 전부 Zecret" data-eng="Only Minji knows the recipe. Apart from the apple, it’s all Zecret.">레시피는 민지님만 압니다. 사과 빼곤 전부 Zecret</p>
+                        <div class="border-t border-dashed border-[#c5a059]/30 my-3"></div>
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="Z랄마" data-eng="Z랄마 (Zeralma)">Z랄마</h3>
+                            <span class="sig-price">1.8</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="사과" data-eng="Apple">사과</span><span class="sig-chip border bg-rose-950/70 text-rose-300 border-rose-500/40" data-kor="고도수" data-eng="High proof">고도수</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="Zecret이 독해졌습니다. 이름 그대로, 마시고 Z랄은 금지" data-eng="Zecret, but stronger. The name is Korean slang for “don’t make a scene.” Please don’t.">Zecret이 독해졌습니다. 이름 그대로, 마시고 Z랄은 금지</p>
+                        <div class="mt-2.5 flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-1.5 text-[12px] font-semibold text-rose-200 leading-snug"><span aria-hidden="true">⚠</span><span data-kor="주문 전 직원에게 문의해 주세요. 주량이 검증된 분께만 드립니다" data-eng="Please ask our staff before ordering. Served only once we know you can handle it.">주문 전 직원에게 문의해 주세요. 주량이 검증된 분께만 드립니다</span></div>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="2프로...부족하세요?" data-eng="Need 2%... More?">2프로...부족하세요?</h3>
+                            <span class="sig-price">1.6</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="추억의 음료수 맛" data-eng="Nostalgic soda flavor">추억의 음료수 맛</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="어디서 마셔 본 듯한 그 상큼한 맛. 늘 2% 부족했던 그 맛을 이번엔 꽉 채웠습니다" data-eng="That refreshing taste you swear you’ve had before. It always felt 2% short, so this time we filled it up.">어디서 마셔 본 듯한 그 상큼한 맛. 늘 2% 부족했던 그 맛을 이번엔 꽉 채웠습니다</p>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="ldH" data-eng="ldH">ldH</h3>
+                            <span class="sig-price">1.4</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="갈아만든 배인 줄 알았죠? 해장 말고 숙취 담당입니다" data-eng="Thought it was the famous hangover pear drink? This one’s in charge of the hangover, not the cure.">갈아만든 배인 줄 알았죠? 해장 말고 숙취 담당입니다</p>
+                        <p class="text-[11.5px] text-[#c5a059] font-gowun leading-relaxed mt-1.5" data-kor="‘갈아만든 배’의 ‘배’를 외국인들이 ldH로 읽은 밈에서 온 이름" data-eng="Named after the meme where foreigners read 배 (pear) on the Korean drink can as “ldH”">‘갈아만든 배’의 ‘배’를 외국인들이 ldH로 읽은 밈에서 온 이름</p>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        <p class="text-[11px] font-bold tracking-widest text-[#c5a059] uppercase font-brand mb-1" data-kor="TIME SERIES · 01" data-eng="TIME SERIES · 01">TIME SERIES · 01</p>
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="새벽" data-eng="Saebyeok (Dawn)">새벽</h3>
+                            <span class="sig-price">1.4</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="망고향" data-eng="Mango notes">망고향</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="해 뜨기 직전, 딱 그 하늘색. 달콤한 망고향에 홀려 있다 보면 어느새 새벽입니다" data-eng="The exact color of the sky just before sunrise. Lose yourself in the sweet mango notes, and suddenly it’s dawn.">해 뜨기 직전, 딱 그 하늘색. 달콤한 망고향에 홀려 있다 보면 어느새 새벽입니다</p>
+                        <p class="text-[11.5px] text-[#c5a059] font-gowun leading-relaxed mt-1.5" data-kor="동굴 시간대 시리즈의 첫 번째 잔. 다음 시간은 곧 공개합니다" data-eng="The first glass of Donggul’s Time Series. The next hour is coming soon.">동굴 시간대 시리즈의 첫 번째 잔. 다음 시간은 곧 공개합니다</p>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="와인 하이볼" data-eng="Wine Highball">와인 하이볼</h3>
+                            <span class="sig-price">1.2</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-[#c5a059]/10 text-[#dfbe7e] border-[#c5a059]/40" data-kor="와인 베이스" data-eng="Wine base">와인 베이스</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="와인이냐 하이볼이냐 묻지 마세요. 둘 다입니다" data-eng="Wine or a highball? Don’t ask. It’s both.">와인이냐 하이볼이냐 묻지 마세요. 둘 다입니다</p>
+                    </div>
+                <div class="text-[10px] font-bold text-rose-300 uppercase tracking-widest pl-1 pt-2" data-kor="[ 센 한 잔 ]" data-eng="[ HIGH PROOF ]">[ 센 한 잔 ]</div>
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="지옥에서 온 파우스트" data-eng="Faust from the HELL">지옥에서 온 파우스트</h3>
+                            <span class="sig-price">1.7</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-rose-950/70 text-rose-300 border-rose-500/40" data-kor="고도수" data-eng="High proof">고도수</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="지옥에서 올라오느라 좀 뜨겁습니다" data-eng="Still a little hot from the trip up from hell.">지옥에서 올라오느라 좀 뜨겁습니다</p>
+                        <div class="mt-2.5 flex items-start gap-1.5 rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-1.5 text-[12px] font-semibold text-rose-200 leading-snug"><span aria-hidden="true">⚠</span><span data-kor="주문 전 직원에게 문의해 주세요. 주량이 검증된 분께만 드립니다" data-eng="Please ask our staff before ordering. Served only once we know you can handle it.">주문 전 직원에게 문의해 주세요. 주량이 검증된 분께만 드립니다</span></div>
+                    </div>
+                    <div class="sig-card menu-entry">
+                        
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-gowun text-lg font-bold text-[#f1d9a8] leading-snug" data-kor="WTF (Who's The Father?)" data-eng="WTF (Who's The Father?)">WTF (Who's The Father?)</h3>
+                            <span class="sig-price">1.8</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 mt-1.5"><span class="sig-chip border bg-rose-950/70 text-rose-300 border-rose-500/40" data-kor="고도수" data-eng="High proof">고도수</span></div>
+                        <p class="text-[13px] text-[#e7dccd] leading-relaxed mt-2 break-keep" data-kor="느그 아부지 뭐하시노? 갓파더 위에 계십니다" data-eng="Who’s the father? The one above the Godfather.">느그 아부지 뭐하시노? 갓파더 위에 계십니다</p>
+                    </div>
+            </div>
+        </section>
+
         <!-- ================= 2. TASTING FLIGHTS ================= -->
         <section id="sec-flight" class="menu-section">
             <div class="flex items-baseline justify-between mb-2">
@@ -188,7 +298,7 @@
             </div>
             <div class="space-y-3" id="flight-list">
                 <!-- Course A -->
-                <div class="menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course A</span>
@@ -206,7 +316,7 @@
                 </div>
 
                 <!-- Course B -->
-                <div class="menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course B</span>
@@ -224,7 +334,7 @@
                 </div>
 
                 <!-- Course C -->
-                <div class="menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course C</span>
@@ -242,7 +352,7 @@
                 </div>
 
                 <!-- Course D -->
-                <div class="menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course D</span>
@@ -260,7 +370,7 @@
                 </div>
 
                 <!-- Booker's Vertical Flight -->
-                <div class="menu-card bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 shadow-md">
+                <div class="menu-entry menu-card bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 shadow-md">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <div>
                             <span class="text-[10px] font-bold uppercase tracking-wider text-black bg-[#c5a059] px-2 py-0.5 rounded-full mr-1.5">Special</span>
@@ -291,7 +401,7 @@
 
             <div class="space-y-3" id="speyside-list">
                 <!-- Glenlivet 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌리벳 12년 (40%)" data-eng="The Glenlivet 12 YO (40%)">글렌리벳 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.7</span>
@@ -303,7 +413,7 @@
                 </div>
 
                 <!-- Glenlivet 15 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌리벳 15년 (40%)" data-eng="The Glenlivet 15 YO (40%)">글렌리벳 15년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -315,7 +425,7 @@
                 </div>
 
                 <!-- Glenlivet 18 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌리벳 18년 (43%)" data-eng="The Glenlivet 18 YO (43%)">글렌리벳 18년 (43%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.0</span>
@@ -327,7 +437,7 @@
                 </div>
 
                 <!-- Glen Grant 10 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌그란트 10년 (40%)" data-eng="Glen Grant 10 YO (40%)">글렌그란트 10년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.5</span>
@@ -339,7 +449,7 @@
                 </div>
 
                 <!-- Glen Grant 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌그란트 12년 (43%)" data-eng="Glen Grant 12 YO (43%)">글렌그란트 12년 (43%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -351,7 +461,7 @@
                 </div>
 
                 <!-- Glenfiddich 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌피딕 12년 (40%)" data-eng="Glenfiddich 12 YO (40%)">글렌피딕 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.7</span>
@@ -363,7 +473,7 @@
                 </div>
 
                 <!-- Glenfiddich 15 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌피딕 15년 (40%)" data-eng="Glenfiddich 15 YO (40%)">글렌피딕 15년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -375,7 +485,7 @@
                 </div>
 
                 <!-- GlenAllachie 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌알라키 12년 (46%)" data-eng="GlenAllachie 12 YO (46%)">글렌알라키 12년 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -387,7 +497,7 @@
                 </div>
 
                 <!-- GlenAllachie 15 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌알라키 15년 (46%)" data-eng="GlenAllachie 15 YO (46%)">글렌알라키 15년 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -399,7 +509,7 @@
                 </div>
 
                 <!-- GlenAllachie 10 CS -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌알라키 10년 CS 배치 12 (59.7%)" data-eng="GlenAllachie 10 YO CS Batch 12 (59.7%)">글렌알라키 10년 CS 배치 12 (59.7%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -411,7 +521,7 @@
                 </div>
 
                 <!-- Macallan Double -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="맥캘란 12년 더블 캐스크 (40%)" data-eng="The Macallan 12 YO Double Cask (40%)">맥캘란 12년 더블 캐스크 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -423,7 +533,7 @@
                 </div>
 
                 <!-- Macallan Sherry -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="맥캘란 12년 셰리 캐스크 (40%)" data-eng="The Macallan 12 YO Sherry Cask (40%)">맥캘란 12년 셰리 캐스크 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -435,7 +545,7 @@
                 </div>
 
                 <!-- Balvenie Doublewood -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="발베니 12년 더블우드 (40%)" data-eng="The Balvenie 12 YO 더블우드 (40%)">발베니 12년 더블우드 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -447,7 +557,7 @@
                 </div>
 
                 <!-- Balvenie Single Barrel -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="발베니 12년 싱글배럴 (47.8%)" data-eng="The Balvenie 12 YO Single Barrel (47.8%)">발베니 12년 싱글배럴 (47.8%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -459,7 +569,7 @@
                 </div>
 
                 <!-- BenRiach Single Cask -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="벤리악 싱글 캐스크 2008 17년 로튼 글래스 (58.4%)" data-eng="BenRiach Single Cask 2008 17 YO Rotten Glass (58.4%)">벤리악 싱글 캐스크 2008 17년 로튼 글래스 (58.4%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -487,7 +597,7 @@
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1">[ HIGHLANDS ]</div>
                 
                 <!-- Glenmorangie Original -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌모렌지 오리지널 12년 (40%)" data-eng="Glenmorangie The Original 12 YO (40%)">글렌모렌지 오리지널 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -499,7 +609,7 @@
                 </div>
 
                 <!-- Glenmorangie Quinta Ruban -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌모렌지 퀸타루반 (46%)" data-eng="Glenmorangie Quinta Ruban (46%)">글렌모렌지 퀸타루반 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -511,7 +621,7 @@
                 </div>
 
                 <!-- Glenmorangie Signet -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌모렌지 시그넷 (46%)" data-eng="Glenmorangie Signet (46%)">글렌모렌지 시그넷 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -523,7 +633,7 @@
                 </div>
 
                 <!-- GlenDronach 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌드로낙 12년 (43%)" data-eng="GlenDronach 12 YO (43%)">글렌드로낙 12년 (43%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -535,7 +645,7 @@
                 </div>
 
                 <!-- Edradour 10 (Story Highlight) -->
-                <div class="menu-item bg-[#1a1412] border border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="에드라두어 10년 (40%)" data-eng="Edradour 10 YO (40%)">에드라두어 10년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -548,7 +658,7 @@
                 </div>
 
                 <!-- Glen Garioch 15 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌기어리 15년 (53.7%)" data-eng="Glen Garioch 15 YO (53.7%)">글렌기어리 15년 (53.7%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -560,7 +670,7 @@
                 </div>
 
                 <!-- Dalmore 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="달모어 12년 (40%)" data-eng="The Dalmore 12 YO (40%)">달모어 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -572,7 +682,7 @@
                 </div>
 
                 <!-- Signatory Royal Brackla 13 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 로얄 브라클라 13년 (57.1%)" data-eng="Signatory Royal Brackla 13 YO (57.1%)">시그나토리 로얄 브라클라 13년 (57.1%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -586,7 +696,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ ISLANDS ]</div>
                 <!-- Talisker 10 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="탈리스커 10년 (45.8%)" data-eng="Talisker 10 YO (45.8%)">탈리스커 10년 (45.8%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -598,7 +708,7 @@
                 </div>
 
                 <!-- Highland Park 12 (Heather Honey Highlight) -->
-                <div class="menu-item bg-[#1a1412] border border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="하이랜드 파크 12년 (40%)" data-eng="Highland Park 12 YO (40%)">하이랜드 파크 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -610,7 +720,7 @@
                 </div>
 
                 <!-- Highland Park Seoul -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="하이랜드 파크 서울 에디션 3 (30ml) (59.6%)" data-eng="Highland Park Seoul Edition 3 (30ml) (59.6%)">하이랜드 파크 서울 에디션 3 (30ml) (59.6%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">7.0</span>
@@ -624,7 +734,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ LOWLANDS ]</div>
                 <!-- Signatory Auchentoshan 13 Amontillado -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 오켄토션 2013/2026 13년" data-eng="Signatory Auchentoshan 2013/2026 13 YO">시그나토리 오켄토션 2013/2026 13년</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -638,7 +748,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ CAMPBELTOWN ]</div>
                 <!-- Glen Scotia 7 Campbeltown Malt Festival 2026 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026" data-eng="Glen Scotia 7 YO Campbeltown Malt Festival 2026">글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -663,7 +773,7 @@
 
             <div class="space-y-3" id="islay-list">
                 <!-- Ardbeg 5 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="아드벡 5년 Wee Beastie (47.4%)" data-eng="Ardbeg 5 YO Wee Beastie (47.4%)">아드벡 5년 Wee Beastie (47.4%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -675,7 +785,7 @@
                 </div>
 
                 <!-- Ardbeg 10 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="아드벡 10년 (46%)" data-eng="Ardbeg 10 YO (46%)">아드벡 10년 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -687,7 +797,7 @@
                 </div>
 
                 <!-- Ardbeg Uigeadail -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="아드벡 우거다일 (54.2%)" data-eng="Ardbeg Uigeadail (54.2%)">아드벡 우거다일 (54.2%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -699,7 +809,7 @@
                 </div>
 
                 <!-- Ardbeg Corry -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="아드벡 코리브레칸 (57.1%)" data-eng="Ardbeg Corryvreckan (57.1%)">아드벡 코리브레칸 (57.1%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -711,7 +821,7 @@
                 </div>
 
                 <!-- Laphroaig 10 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 (40%)" data-eng="Laphroaig 10 YO (40%)">라프로익 10년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -723,7 +833,7 @@
                 </div>
 
                 <!-- Laphroaig 10 Sherry Cask -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 셰리 (48%)" data-eng="Laphroaig 10 YO Sherry Cask (48%)">라프로익 10년 셰리 (48%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -735,7 +845,7 @@
                 </div>
 
                 <!-- Laphroaig 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 12년 (46%)" data-eng="Laphroaig 12 YO (46%)">라프로익 12년 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -747,7 +857,7 @@
                 </div>
 
                 <!-- Laphroaig 15 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 15년 (46%)" data-eng="Laphroaig 15 YO (46%)">라프로익 15년 (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.2</span>
@@ -760,7 +870,7 @@
                 </div>
 
                 <!-- Laphroaig 10 CS Batch 16 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 16 (58.5%)" data-eng="Laphroaig 10 YO CS Batch 16 (58.5%)">라프로익 10년 CS 배치 16 (58.5%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -772,7 +882,7 @@
                 </div>
 
                 <!-- Laphroaig 10 CS Batch 17 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 17 (58.3%)" data-eng="Laphroaig 10 YO CS Batch 17 (58.3%)">라프로익 10년 CS 배치 17 (58.3%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -784,7 +894,7 @@
                 </div>
 
                 <!-- Lagavulin 16 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라가불린 16년 (43%)" data-eng="Lagavulin 16 YO (43%)">라가불린 16년 (43%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -796,7 +906,7 @@
                 </div>
 
                 <!-- Bowmore 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="보모어 12년 (40%)" data-eng="Bowmore 12 YO (40%)">보모어 12년 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -808,7 +918,7 @@
                 </div>
 
                 <!-- Caol Ila 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="쿨일라 12년 (43%)" data-eng="Caol Ila 12 YO (43%)">쿨일라 12년 (43%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -820,7 +930,7 @@
                 </div>
 
                 <!-- Signatory Caol Ila 11 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 쿨일라 11년 (57.1%)" data-eng="Signatory Caol Ila 11 YO (57.1%)">시그나토리 쿨일라 11년 (57.1%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -833,7 +943,7 @@
                 </div>
 
                 <!-- Signatory Caol Ila 2016 10 UCF -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 2016 쿨일라 10년 UCF" data-eng="Signatory Caol Ila 2016 10 YO UCF">시그나토리 2016 쿨일라 10년 UCF</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -846,7 +956,7 @@
                 </div>
 
                 <!-- Octomore 16.1 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="옥토모어 16.1 (30ml) (59.3%)" data-eng="Octomore 16.1 (30ml) (59.3%)">옥토모어 16.1 (30ml) (59.3%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">5.0</span>
@@ -872,7 +982,7 @@
             <div class="space-y-3" id="world-blended-list">
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1">[ TAIWAN MALT - KAVALAN ]</div>
                 <!-- Kavalan Distillery Edition -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="카발란 디스틸러리 셀렉션 (40%)" data-eng="Kavalan Distillery Edition (40%)">카발란 디스틸러리 셀렉션 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.7</span>
@@ -884,7 +994,7 @@
                 </div>
 
                 <!-- Kavalan Solist Bourbon -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="카발란 솔리스트 버번 (30ml)" data-eng="Kavalan Solist Bourbon (30ml)">카발란 솔리스트 버번 (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -896,7 +1006,7 @@
                 </div>
 
                 <!-- Kavalan Solist Port -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="카발란 솔리스트 포트 (30ml)" data-eng="Kavalan Solist Port (30ml)">카발란 솔리스트 포트 (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -908,7 +1018,7 @@
                 </div>
 
                 <!-- Kavalan Solist Sherry -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="카발란 솔리스트 셰리 (30ml)" data-eng="Kavalan Solist Sherry (30ml)">카발란 솔리스트 셰리 (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.7</span>
@@ -920,7 +1030,7 @@
                 </div>
 
                 <!-- Kavalan Solist Vinho -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="카발란 솔리스트 비노 바리끄 (30ml)" data-eng="Kavalan Solist Vinho Barrique (30ml)">카발란 솔리스트 비노 바리끄 (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">4.0</span>
@@ -933,7 +1043,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ KOREAN SPIRITS & WHISKY ]</div>
                 <!-- Hwayo XP -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="화요 X.P (프리미엄 쌀 위스키) (41%)" data-eng="Hwayo X.P (41%)">화요 X.P (프리미엄 쌀 위스키) (41%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -945,7 +1055,7 @@
                 </div>
 
                 <!-- Ki One CS -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="기원 Cask Strength Batch 8 (56.8%)" data-eng="KI ONE Batch 8 CS (56.8%)">기원 Cask Strength Batch 8 (56.8%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
@@ -958,7 +1068,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ BLENDED ]</div>
                 <!-- Monkey Shoulder -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="몽키 숄더 (40%)" data-eng="Monkey Shoulder (40%)">몽키 숄더 (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.3</span>
@@ -970,7 +1080,7 @@
                 </div>
 
                 <!-- Maltman 25 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="몰트맨 25년 (30ml) (42%)" data-eng="Maltman 25 YO (30ml) (42%)">몰트맨 25년 (30ml) (42%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
@@ -982,7 +1092,7 @@
                 </div>
 
                 <!-- Suntory Kakubin -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="산토리 가쿠빈 (슈퍼 칠드) (40%)" data-eng="Suntory Kakubin (Super Chilled) (40%)">산토리 가쿠빈 (슈퍼 칠드) (40%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.2</span>
@@ -995,7 +1105,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ FRANCE - MICHEL COUVREUR ]</div>
                 <!-- Michel Couvreur Overaged Malt Whisky -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="미쉘 쿠브어 오버에이지드 몰트 위스키" data-eng="Michel Couvreur Overaged Malt Whisky">미쉘 쿠브뢰 오버에이지드 몰트 위스키</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -1007,7 +1117,7 @@
                 </div>
 
                 <!-- Michel Couvreur Intravagan'za -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="미쉘 쿠브어 인트라바간자 CS 모스카텔 (51%)" data-eng="Michel Couvreur Intravagan'za (51%)">미쉘 쿠브뢰 인트라바간자 (51%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
@@ -1034,7 +1144,7 @@
             <div class="space-y-3" id="bourbon-etc-list">
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1">[ AMERICAN BOURBON ]</div>
                 <!-- Weller 12 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="웰러 12년 (45%)" data-eng="Weller 12 YO (45%)">웰러 12년 (45%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.0</span>
@@ -1046,7 +1156,7 @@
                 </div>
 
                 <!-- Maker's Mark -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="메이커스 마크 (45%)" data-eng="Maker's Mark (45%)">메이커스 마크 (45%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.2</span>
@@ -1058,7 +1168,7 @@
                 </div>
 
                 <!-- Buffalo Trace -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="버팔로 트레이스 (45%)" data-eng="Buffalo Trace (45%)">버팔로 트레이스 (45%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.2</span>
@@ -1070,7 +1180,7 @@
                 </div>
 
                 <!-- Wild Turkey 101 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="와일드 터키 101 8년 (50.5%)" data-eng="Wild Turkey 101 8 YO Bourbon (50.5%)">와일드 터키 101 8년 (50.5%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.3</span>
@@ -1082,7 +1192,7 @@
                 </div>
 
                 <!-- Wild Turkey Rare Breed -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="와일드 터키 레어브리드 (58.4%)" data-eng="Wild Turkey Rare Breed (58.4%)">와일드 터키 레어브리드 (58.4%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -1094,7 +1204,7 @@
                 </div>
 
                 <!-- Maker's Mark CS -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="메이커스 마크 CS 25-03 (54.8%)" data-eng="Maker's Mark CS 25-03 (54.8%)">메이커스 마크 CS 25-03 (54.8%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
@@ -1106,7 +1216,7 @@
                 </div>
 
                 <!-- Rittenhouse Rye -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="리튼하우스 라이 (50%)" data-eng="Rittenhouse Rye (50%)">리튼하우스 라이 (50%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.7</span>
@@ -1118,7 +1228,7 @@
                 </div>
 
                 <!-- Knob Creek 9 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="놉 크릭 9년 (50%)" data-eng="Knob Creek 9 YO (50%)">놉 크릭 9년 (50%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.8</span>
@@ -1130,7 +1240,7 @@
                 </div>
 
                 <!-- Russell's Reserve SB -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="러셀 리저브 싱글 배럴 (55%)" data-eng="Russell's Reserve Single Barrel (55%)">러셀 리저브 싱글 배럴 (55%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.9</span>
@@ -1142,7 +1252,7 @@
                 </div>
 
                 <!-- Booker's 2025 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="부커스 2025-01E (30ml) (63.2%)" data-eng="Booker's 2025-01E (30ml) (63.2%)">부커스 2025-01E (30ml) (63.2%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.0</span>
@@ -1154,7 +1264,7 @@
                 </div>
 
                 <!-- Booker's 2026 -->
-                <div class="menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
                         <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="부커스 2026-01E (30ml)" data-eng="Booker's 2026-01E (30ml)">부커스 2026-01E (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.0</span>
@@ -1167,7 +1277,7 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ GIN ]</div>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-bold text-white" data-kor="제스트 진" data-eng="Zest Gin (Neat)">제스트 진</span>
                             <span class="text-xs font-bold text-[#dfbe7e]">1.8</span>
@@ -1181,14 +1291,14 @@
                 5잔 주문시 1잔 서비스!(교차가능)
             </p>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-bold text-white" data-kor="하우스 데킬라 샷 (40%)" data-eng="Tequila Shot (40%)">하우스 데킬라 샷 (40%)</span>
                             <span class="text-xs font-bold text-[#dfbe7e]">0.5</span>
                         </div>
                         <p class="text-[11px] text-zinc-400 break-keep" data-kor="레몬즙이랑 마시면 꿀맛" data-eng="One shot with salt and lemon">레몬즙이랑 마시면 꿀</p>
                     </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3">
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-bold text-white" data-kor="호세 쿠엘보 (40%)" data-eng="Jose Cuervo (40%)">호세 쿠엘보 (40%)</span>
                             <span class="text-xs font-bold text-[#dfbe7e]">0.7</span>
@@ -1199,21 +1309,21 @@
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ COGNAC & BRANDY ]</div>
                 <div class="space-y-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
                         <div>
                             <span class="text-sm font-bold text-white" data-kor="헤네시 V.S.O.P (40%)" data-eng="Hennessy V.S.O.P (40%)">헤네시 V.S.O.P (40%)</span>
                             <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed break-keep" data-kor="화사하고 산뜻한 청포도와 가벼운 오크향" data-eng="Bright, fresh green grape and light oak">화사하고 산뜻한 청포도와 가벼운 오크향</p>
                         </div>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.6</span>
                     </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
                         <div>
                             <span class="text-sm font-bold text-white" data-kor="레미 마틴 V.S.O.P (40%)" data-eng="Rémy Martin V.S.O.P (40%)">레미 마틴 V.S.O.P (40%)</span>
                             <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed break-keep" data-kor="부드러운 바닐라와 야생 무화과, 묵직한 포도맛" data-eng="Soft vanilla, wild fig and rich grape">부드러운 바닐라와 야생 무화과, 묵직한 포도맛</p>
                         </div>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.7</span>
                     </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
                         <div>
                             <span class="text-sm font-bold text-white" data-kor="헤네시 X.O (30ml) (40%)" data-eng="Hennessy X.O (30ml) (40%)">헤네시 X.O (30ml) (40%)</span>
                             <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed break-keep" data-kor="꾸덕한 꼬냑 한잔" data-eng="Grape essence refined with elegant age, a dignified finish">오랜 세월 우아하게 정제된 포도의 진액, 품격 있는 잔향</p>
@@ -1223,12 +1333,20 @@
                 </div>
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ BEER ]</div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
                     <div>
                         <span class="text-sm font-bold text-white" data-kor="기네스 생맥주 (Guinness Draft 4.2%)" data-eng="Guinness Draught (4.2%)">기네스 생맥주 (Guinness Draft 4.2%)</span>
                         <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed break-keep" data-kor="밥 한공기 보다 낮은 칼로리. 최고의 다이어트 식품 - 동굴 단골" data-eng="Bittersweet cacao hidden under a silky cream head">밥 한공기 보다 낮은 칼로리. 최고의 다이어트 식품</p>
                     </div>
                     <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">1.2</span>
+                </div>
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-start justify-between gap-2">
+                    <div>
+                        <span class="text-sm font-bold text-white" data-kor="헤븐즈 딜라이트 2027 (500ml) (14%)" data-eng="Heaven's Delight 2027 (500ml) (14%)">헤븐즈 딜라이트 2027 (500ml) (14%)</span>
+                        <div class="flex flex-wrap gap-1 mt-1"><span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="한정판" data-eng="Limited release">한정판</span><span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="미국 스타우트" data-eng="American Stout">미국 스타우트</span><span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="헤븐힐 캐스크 20개월" data-eng="20 months in Heaven Hill casks">헤븐힐 캐스크 20개월</span></div>
+                        <p class="text-xs text-zinc-400 mt-1 leading-relaxed break-keep" data-kor="바닐라, 피넛버터, 초콜릿 향이 진하게 올라오는 버번 캐스크 스타우트. 14도짜리 맥주?. 한정판?? 이건 마셔야해" data-eng="A bourbon-cask stout loaded with vanilla, peanut butter and chocolate. A dessert pretending to be a beer. Limited release: once it’s gone, it’s gone.">바닐라, 피넛버터, 초콜릿 향이 진하게 올라오는 버번 캐스크 스타우트. 14도짜리 맥주?. 한정판?? 이건 마셔야해</p>
+                    </div>
+                    <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
                 </div>
             </div>
         </section>
@@ -1248,21 +1366,21 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5" id="cocktail-list-1">
                 <!-- Gin & Tonics -->
                 <div class="col-span-full text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-1">[ GIN & TONICS ]</div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <div>
                         <span class="text-sm font-bold text-white" data-kor="제스트 진토닉" data-eng="Zest Gin & Tonic">제스트 진토닉</span>
                         <p class="text-[11px] text-zinc-400" data-kor="진짜 너무 맛있는 진토닉" data-eng="Refreshing fresh citrus zest">진짜 너무 맛있는 진토닉</p>
                     </div>
                     <span class="text-sm font-bold text-[#dfbe7e]">2.0</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <div>
                         <span class="text-sm font-bold text-white" data-kor="후추 진토닉" data-eng="Pepper Gin & Tonic">후추 진토닉</span>
                         <p class="text-[11px] text-zinc-400" data-kor="후추 뿌린 진토닉 드셔보셨나요?" data-eng="A spicy kick of peppery notes">후추 뿌린 진토닉 드셔보셨나요?</p>
                     </div>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.9</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <div>
                         <span class="text-sm font-bold text-white" data-kor="진토닉" data-eng="Gin & Tonic">진토닉</span>
                         <p class="text-[11px] text-zinc-400" data-kor="첫 잔으로 주문하기 가장 좋은 칵테일" data-eng="The classic, refreshing first glass">첫 잔으로 주문하기 가장 좋은 칵테일</p>
@@ -1272,71 +1390,71 @@
 
                 <!-- Spirit-Forward Classics -->
                 <div class="col-span-full text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ SPIRIT FORWARD ]</div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="마티니" data-eng="Martini">마티니</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">2.0</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="올드 패션드" data-eng="Old Fashioned">올드 패션드</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">2.0</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="네그로니" data-eng="Negroni">네그로니</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">2.0</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="카이피리냐" data-eng="Caipirinha">카이피리냐</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="불바디에" data-eng="Boulevardier">불바디에</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="갓파더" data-eng="Godfather">갓파더</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="갓마더" data-eng="Godmother">갓마더</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="더 보스 (버번 갓파더)" data-eng="The Boss">더 보스 (버번 갓파더)</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="프렌치 커넥션 (꼬냑 갓파더)" data-eng="French Connection">프렌치 커넥션 (꼬냑 갓파더)</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="블랙 러시안" data-eng="Black Russian">블랙 러시안</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="화이트 러시안" data-eng="White Russian">화이트 러시안</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="밀라노-토리노" data-eng="Milano-Torino">밀라노-토리노</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="롱아일랜드 아이스티" data-eng="Long Island Iced Tea">롱아일랜드 아이스티</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="도쿄 아이스티" data-eng="Tokyo Iced Tea">도쿄 아이스티</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="아디오스 마더퍼커 (AMF)" data-eng="AMF (Adios Mother Fucker)">아디오스 마더퍼커 (AMF)</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="롱비치 아이스티" data-eng="Long Beach Iced Tea">롱비치 아이스티</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
                 </div>
-                <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
+                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="파우스트" data-eng="Faust">파우스트</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
                 </div>
@@ -1347,7 +1465,7 @@
             <div class="flex items-center justify-between mb-3 border-b border-[#2e221d] pb-2">
                 <h2 class="font-brand text-lg font-bold text-[#dfbe7e] flex items-center">
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
-                    <span data-kor="시그니처 칵테일 & 와인" data-eng="Signatures, Casual & Wine">시그니처 칵테일 & 와인</span>
+                    <span data-kor="캐주얼 칵테일 & 와인" data-eng="Casual Cocktails & Wine">캐주얼 칵테일 & 와인</span>
                 </h2>
                 <span class="text-[11px] text-zinc-400">Casual / Fun</span>
             </div>
@@ -1367,87 +1485,43 @@
                     </p>
                 </div>
 
-                <!-- SIGNATURES -->
-                <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ DONGGUL SIGNATURES ]</div>
-                <div class="space-y-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="동굴" data-eng="Donggul">동굴</span>
-                            <p class="text-xs text-zinc-400 mt-0.5" data-kor="동굴의 시그니처 칵테일" data-eng="Strong & sweet signature cocktail">도수 있고 달달한 동굴만의 시그니처 칵테일</p>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="2프로...부족하세요?" data-eng="Need 2%... More?">2프로...부족하세요?</span>
-                            <p class="text-xs text-zinc-400 mt-0.5" data-kor="트로피칼하고 산뜻한 기분 전환용 시그니처 칵테일" data-eng="Tropical and refreshing signature cocktail">트로피칼하고 산뜻한 기분 전환용 시그니처 칵테일</p>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="Zecret" data-eng="Zecret">Zecret</span>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="Z랄마" data-eng="Z랄마">Z랄마</span>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="ldH" data-eng="ldH">ldH</span>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.4</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="와인 하이볼" data-eng="Wine Highball">와인 하이볼</span>
-                            <p class="text-xs text-zinc-400 mt-0.5" data-kor="와인과 칵테일 모두 원할 때 제격인 하이볼" data-eng="Perfect when you want both wine and cocktail">와인과 칵테일 모두 원할 때 제격인 하이볼</p>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.2</span>
-                    </div>
-                </div>
-
                 <!-- CASUAL & SWEET COCKTAILS -->
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ CASUAL & SWEET ]</div>
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="잭콕" data-eng="Jack & Coke">잭콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="깔루아 콕" data-eng="Kahlúa & Coke">깔루아 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아마레또 콕" data-eng="Amaretto & Coke">아마레또 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 콕" data-eng="Malibu & Coke">말리부 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="우우" data-eng="Woo Woo">우우</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="피치 크러쉬" data-eng="Peach Crush">피치 크러쉬</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="피치 사워" data-eng="Peach Sour">피치 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="미도리 사워" data-eng="Midori Sour">미도리 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="준벅" data-eng="June Bug">준벅</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="블루 하와이" data-eng="Blue Hawaii">블루 하와이</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="깔루아 밀크" data-eng="Kahlúa Milk">깔루아 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="베일리스 밀크" data-eng="Baileys Milk">베일리스 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 오렌지" data-eng="Malibu Orange">말리부 오렌지</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 밀크" data-eng="Malibu Milk">말리부 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="잭콕" data-eng="Jack & Coke">잭콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="깔루아 콕" data-eng="Kahlúa & Coke">깔루아 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아마레또 콕" data-eng="Amaretto & Coke">아마레또 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 콕" data-eng="Malibu & Coke">말리부 콕</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="우우" data-eng="Woo Woo">우우</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="피치 크러쉬" data-eng="Peach Crush">피치 크러쉬</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="피치 사워" data-eng="Peach Sour">피치 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="미도리 사워" data-eng="Midori Sour">미도리 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="준벅" data-eng="June Bug">준벅</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="블루 하와이" data-eng="Blue Hawaii">블루 하와이</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="깔루아 밀크" data-eng="Kahlúa Milk">깔루아 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="베일리스 밀크" data-eng="Baileys Milk">베일리스 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 오렌지" data-eng="Malibu Orange">말리부 오렌지</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="말리부 밀크" data-eng="Malibu Milk">말리부 밀크</span><span class="text-xs font-bold text-[#dfbe7e]">1.4</span></div>
                 </div>
 
                 <!-- WINE SECTION -->
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ WINE SELECTION ]</div>
                 <div class="space-y-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
                         <div>
                             <span class="text-sm font-bold text-white" data-kor="소비뇽블랑 / 드라이 리슬링 (글라스)" data-eng="Sauvignon Blanc / Dry Riesling (glass)">소비뇽블랑 / 드라이 리슬링 (글라스)</span>
                             <p class="text-xs text-zinc-400" data-kor="산뜻하고 산미가 살아있는 화이트 글라스 와인" data-eng="Crisp, lively white wine by the glass">산뜻하고 산미가 살아있는 화이트 글라스 와인</p>
                         </div>
                         <span class="text-sm font-bold text-[#dfbe7e]">1.0</span>
                     </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
                         <div>
                             <span class="text-sm font-bold text-white" data-kor="주정강화 와인 (글라스)" data-eng="Fortified Wine (glass)">주정강화 와인 (글라스)</span>
                             <p class="text-xs text-zinc-400" data-kor="고도수(19.5%) 디저트 와인" data-eng="A rich dessert wine with boosted strength and sweetness">도수와 단맛을 강화한 리치한 디저트 와인</p>
                         </div>
                         <span class="text-sm font-bold text-[#dfbe7e]">1.2</span>
                     </div>
-                    <div class="bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 flex items-center justify-between shadow-md">
+                    <div class="menu-entry bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 flex items-center justify-between shadow-md">
                         <div>
                             <span class="text-sm font-bold text-[#dfbe7e]" data-kor="모엣 샹동 임페리얼 (바틀)" data-eng="Moët & Chandon Impérial (bottle)">모엣 샹동 임페리얼 (바틀)</span>
                             <p class="text-xs text-zinc-300" data-kor="샴페인의 아이콘, 섬세한 기포와 완벽한 밸런스(샤도, 피노누아, 피노 뮈니에 각 33%)" data-eng="The champagne icon, fine bubbles and perfect balance">샴페인의 아이콘, 섬세한 기포와 완벽한 밸런스(샤도, 피노누아, 피노 뮈니에 각 33%)</p>
@@ -1456,37 +1530,18 @@
                     </div>
                 </div>
 
-                <!-- FUN & SHOOTERS -->
-                <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ FUN & HIGH PROOF ]</div>
-                <div class="space-y-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="지옥에서 온 파우스트" data-eng="Faust from the HELL">지옥에서 온 파우스트</span>
-                            <p class="text-xs text-zinc-400" data-kor="이거 세잔 이상 마신 사람 없습니다." data-eng="A devilish glass, stronger and hotter">이거 세잔 이상 마신 사람 없습니다.</p>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.7</span>
-                    </div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
-                        <div>
-                            <span class="text-sm font-bold text-white" data-kor="WTF (Who's The Father?)" data-eng="WTF (Who's The Father?)">WTF (Who's The Father?)</span>
-                            <p class="text-xs text-zinc-400" data-kor="느그 아부지 뭐하시노?" data-eng="High-proof Godfather, heavy and sweet punch">느그 아부지 뭐하시노?</p>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
-                    </div>
-                </div>
-
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ SHOOTERS ]</div>
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아이리쉬 슬래머 2잔" data-eng="Irish Slammer (2 shots)">아이리쉬 슬래머 2잔</span><span class="text-xs font-bold text-[#dfbe7e]">2.2</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아이리쉬 슬래머 4잔" data-eng="Irish Slammer (4 shots)">아이리쉬 슬래머 4잔</span><span class="text-xs font-bold text-[#dfbe7e]">4.0</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아이리쉬 슬래머 2잔" data-eng="Irish Slammer (2 shots)">아이리쉬 슬래머 2잔</span><span class="text-xs font-bold text-[#dfbe7e]">2.2</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs font-semibold text-zinc-200" data-kor="아이리쉬 슬래머 4잔" data-eng="Irish Slammer (4 shots)">아이리쉬 슬래머 4잔</span><span class="text-xs font-bold text-[#dfbe7e]">4.0</span></div>
                 </div>
 
                 <!-- NON-ALCOHOL -->
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ NON-ALCOHOLIC ]</div>
                 <div class="space-y-1.5">
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 파인애플 사워" data-eng="Non-Alc Pineapple Sour">논알코올 파인애플 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 오렌지 하이볼" data-eng="Non-Alc Orange Highball">논알코올 오렌지 하이볼</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>
-                    <div class="bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 프레시 레몬 스쿼시" data-eng="Non-Alc Fresh Lemon Squash">논알코올 프레시 레몬 스쿼시</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>   
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 파인애플 사워" data-eng="Non-Alc Pineapple Sour">논알코올 파인애플 사워</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 오렌지 하이볼" data-eng="Non-Alc Orange Highball">논알코올 오렌지 하이볼</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-2.5 flex items-center justify-between"><span class="text-xs text-zinc-200" data-kor="논알코올 프레시 레몬 스쿼시" data-eng="Non-Alc Fresh Lemon Squash">논알코올 프레시 레몬 스쿼시</span><span class="text-xs font-bold text-[#dfbe7e]">1.2</span></div>   
                 </div>
 
                 <!-- OUTSIDE FOOD WELCOME NOTICE -->
@@ -1574,14 +1629,18 @@
                 clearBtn.classList.add('hidden');
             }
 
-            document.querySelectorAll('.menu-item, .menu-card').forEach(item => {
+            let shown = 0;
+            document.querySelectorAll('.menu-entry').forEach(item => {
                 const text = item.textContent.toLowerCase();
                 if (text.includes(q)) {
                     item.style.display = '';
+                    shown++;
                 } else {
                     item.style.display = 'none';
                 }
             });
+            const empty = document.getElementById('search-empty');
+            if (empty) empty.classList.toggle('hidden', !(q.length > 0 && shown === 0));
         }
 
         function clearSearch() {
@@ -1623,6 +1682,7 @@
             if (currentTheme === 'dark') {
                 // Switch to Antique Paper Mode (High-contrast, zero-noise clean paper)
                 currentTheme = 'paper';
+                body.classList.add('paper');
                 body.classList.remove('bg-[#110d0b]', 'text-[#ede7df]');
                 body.classList.add('bg-[#FAF6EE]', 'text-[#241a15]');
                 document.querySelectorAll('.bg-\\[\\#1a1412\\]').forEach(el => el.classList.replace('bg-[#1a1412]', 'bg-white'));
