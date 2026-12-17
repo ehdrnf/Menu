@@ -138,10 +138,11 @@
             <nav id="category-bar" class="flex space-x-1.5 overflow-x-auto no-scrollbar py-1 scroll-smooth">
                 <button onclick="scrollToSection('sec-guide')" class="nav-pill active flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#c5a059] text-[#110d0b] transition-all" data-sec="sec-guide" data-kor="가이드" data-eng="Guide">가이드</button>
                 <button onclick="scrollToSection('sec-signature')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-signature" data-kor="★ 시그니처" data-eng="★ Signatures">★ 시그니처</button>
-                <button onclick="scrollToSection('sec-flight')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-flight" data-kor="테이스팅 플라이트" data-eng="Tasting Flights">테이스팅 플라이트</button>
+                <button onclick="scrollToSection('sec-korea')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-korea" data-kor="한국 한정판" data-eng="Korea Only">한국 한정판</button>
                 <button onclick="scrollToSection('sec-speyside')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-speyside" data-kor="스페이사이드" data-eng="Speyside">스페이사이드</button>
                 <button onclick="scrollToSection('sec-highland')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-highland" data-kor="하이랜드&아일랜즈" data-eng="Highlands & Islands">하이랜드&아일랜즈</button>
                 <button onclick="scrollToSection('sec-islay')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-islay" data-kor="아일라(피트)" data-eng="Islay (Peat)">아일라(피트)</button>
+                <button onclick="scrollToSection('sec-indie')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-indie" data-kor="독립병입" data-eng="Indie Bottlings">독립병입</button>
                 <button onclick="scrollToSection('sec-world')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-world" data-kor="월드&블렌디드" data-eng="World & Blended">월드&블렌디드</button>
                 <button onclick="scrollToSection('sec-bourbon')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-bourbon" data-kor="버번&스피릿" data-eng="Bourbon & Spirits">버번&스피릿</button>
                 <button onclick="scrollToSection('sec-cocktail-classic')" class="nav-pill flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full bg-[#1c1513] text-zinc-300 hover:text-white border border-[#332620] transition-all" data-sec="sec-cocktail-classic" data-kor="정통 클래식 칵테일" data-eng="Classic Cocktails">정통 클래식 칵테일</button>
@@ -287,104 +288,43 @@
             </div>
         </section>
 
-        <!-- ================= 2. TASTING FLIGHTS ================= -->
-        <section id="sec-flight" class="menu-section">
-            <div class="flex items-baseline justify-between mb-2">
+        <!-- ================= KOREA EXCLUSIVE ================= -->
+        <section id="sec-korea" class="menu-section">
+            <div class="flex items-center justify-between mb-3 border-b border-[#2e221d] pb-2">
                 <h2 class="font-brand text-lg font-bold text-[#dfbe7e] flex items-center">
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
-                    <span data-kor="위스키 테이스팅 플라이트" data-eng="Whisky Tasting Flights">위스키 테이스팅 플라이트</span>
+                    <span data-kor="한국 한정판" data-eng="Korea Exclusive">한국 한정판</span>
                 </h2>
-                <span class="text-[11px] text-zinc-400" data-kor="각 15ml × 3잔" data-eng="15ml each × 3 glasses">각 15ml × 3잔</span>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 제외)" data-eng="Per 40ml (some exceptions)">40ml 기준 (일부 제외)</span>
             </div>
-            <div class="space-y-3" id="flight-list">
-                <!-- Course A -->
-                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course A</span>
-                            <h3 class="text-sm font-bold text-white inline leading-snug" data-kor="스카치 위스키에 오신 것을 환영합니다" data-eng="Welcome to Scotch Whisky">스카치 위스키에 오신 것을 환영합니다</h3>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.8</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 leading-relaxed mb-2 font-sans break-keep" data-kor="글렌모렌지 오리지널 12년 (40%) + 글렌리벳 15년 (40%) + 탈리스커 10년 (45.8%)" data-eng="Glenmorangie 12y + The Glenlivet 15y + Talisker 10y">
-                        글렌모렌지 오리지널 12년 (40%) + 글렌리벳 15년 (40%) + 탈리스커 10년 (45.8%)
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-zinc-400">
-                        <span class="leading-relaxed break-keep" data-kor="하이랜드 과일향 ➔ 스페이사이드 오크 ➔ 아일랜즈 흑후추 피트" data-eng="Highland fruit ➔ Speyside oak ➔ Islands black-pepper peat">하이랜드 과일향 ➔ 스페이사이드 오크 ➔ 아일랜즈 흑후추 피트</span>
-                        <span class="px-2 py-0.5 bg-emerald-950/60 text-emerald-400 rounded text-[10px] font-semibold shrink-0" data-kor="초보자" data-eng="Beginner">초보자</span>
-                    </div>
-                </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-3 break-keep" data-kor="한국을 위해 따로 나온 보틀입니다. 다른 나라에서는 만나기 어려워요" data-eng="Bottled just for Korea, and hard to find anywhere else.">한국을 위해 따로 나온 보틀입니다. 다른 나라에서는 만나기 어려워요</p>
 
-                <!-- Course B -->
-                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+            <div class="space-y-3">
+                <!-- Highland Park Seoul -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course B</span>
-                            <h3 class="text-sm font-bold text-white inline leading-snug" data-kor="법원 아니고 버번입니다" data-eng="It's Bourbon, Not Court">법원 아니고 버번입니다</h3>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.8</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="하이랜드 파크 서울 에디션 3 (30ml) (59.6%)" data-eng="Highland Park Seoul Edition 3 (30ml) (59.6%)">하이랜드 파크 서울 에디션 3 (30ml) (59.6%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">7.0</span>
                     </div>
-                    <p class="text-xs text-zinc-300 leading-relaxed mb-2 font-sans break-keep" data-kor="버팔로 트레이스 (45%) + 리튼하우스 라이 (50%) + 러셀 리저브 싱글 배럴 (55%)" data-eng="Buffalo Trace + Rittenhouse Rye + Russell's Reserve SB">
-                        버팔로 트레이스 (45%) + 리튼하우스 라이 (50%) + 러셀 리저브 싱글 배럴 (55%)
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-zinc-400">
-                        <span class="leading-relaxed break-keep" data-kor="부드러운 정석 버번 ➔ 알싸한 시나몬 호밀 ➔ 55도 헤비 바닐라" data-eng="Classic smooth bourbon ➔ spicy cinnamon rye ➔ heavy 55% vanilla">부드러운 정석 버번 ➔ 알싸한 시나몬 호밀 ➔ 55도 헤비 바닐라</span>
-                        <span class="px-2 py-0.5 bg-amber-950/60 text-[#dfbe7e] rounded text-[10px] font-semibold shrink-0" data-kor="초급~중급" data-eng="Beginner–Intermediate">초급~중급</span>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="스코틀랜드 아일랜즈" data-eng="Scotland · Islands">스코틀랜드 아일랜즈</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="1st 셰리 혹스헤드 CS" data-eng="1st Sherry Hogshead CS">1st 셰리 혹스헤드 CS</span>
+                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="561병 한정" data-eng="Limited to 561 bottles.">독립병입</span>
                     </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="<span class='text-[#dfbe7e] font-bold'>하이랜드 파크의 마지막 국가 에디션, 19년숙성 CS, 짙은 망고향</span>" data-eng="The final Seoul Edition from Highland Park: 19yo cask strength, with rich notes of mango.">19년 한정판, 헤더 꿀과 복합적인 시나몬 스파이스, 명품 훈연</p>
                 </div>
-
-                <!-- Course C -->
-                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
+                <!-- Michel Couvreur Intravagan'za -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course C</span>
-                            <h3 class="text-sm font-bold text-white inline leading-snug" data-kor="치과 좋아하세요? (피트 입문)" data-eng="Do you like dentists? (Peat)">치과 좋아하세요? (피트 입문)</h3>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.4</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="미쉘 쿠브어 인트라바간자 CS 모스카텔 (51%)" data-eng="Michel Couvreur Intravagan'za (51%)">미쉘 쿠브뢰 인트라바간자 (51%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
                     </div>
-                    <p class="text-xs text-zinc-300 leading-relaxed mb-2 font-sans break-keep" data-kor="보모어 12년 (40%) + 라프로익 10년 (40%) + 아드벡 코리브레칸 (57.1%)" data-eng="Bowmore 12y + Laphroaig 10y + Ardbeg Corryvreckan">
-                        보모어 12년 (40%) + 라프로익 10년 (40%) + 아드벡 코리브레칸 (57.1%)
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-zinc-400">
-                        <span class="leading-relaxed break-keep" data-kor="가벼운 셰리 피트 ➔ 선명한 병원 소독약 ➔ 57도 화약 피트 펀치" data-eng="Light sherried peat ➔ vivid medicinal ➔ 57% gunpowder peat punch">가벼운 셰리 피트 ➔ 선명한 병원 소독약 ➔ 57도 화약 피트 펀치</span>
-                        <span class="px-2 py-0.5 bg-rose-950/60 text-rose-400 rounded text-[10px] font-semibold shrink-0" data-kor="중급~고급" data-eng="Intermediate–Advanced">중급~고급</span>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="프랑스 · 미쉘 쿠브어" data-eng="France · Michel Couvreur">프랑스 · 미쉘 쿠브어</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="모스카텔 70% & 올로로소 30%" data-eng="Moscatel 70% & Oloroso 30%">모스카텔 70% & 올로로소 30%</span>
+                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="한국 독점" data-eng="South Korea Exclusive">한국 독점</span>
                     </div>
-                </div>
-
-                <!-- Course D -->
-                <div class="menu-entry menu-card bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/40 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-[#c5a059] bg-[#c5a059]/10 px-2 py-0.5 rounded-full mr-1.5">Course D</span>
-                            <h3 class="text-sm font-bold text-white inline leading-snug" data-kor="아시아도 생각보다 잘 한답니다?" data-eng="East Asian Premium Journey">아시아도 생각보다 잘 한답니다?</h3>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">4.5</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 leading-relaxed mb-2 font-sans break-keep" data-kor="화요 X.P (41%) + 기원 Cask Strength Batch 8 (56.8%) + 카발란 솔리스트 포트 (CS)" data-eng="Hwayo X.P + KI ONE CS Batch 8 + Kavalan Solist Port">
-                        화요 X.P (41%) + 기원 Cask Strength Batch 8 (56.8%) + 카발란 솔리스트 포트 (CS)
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-zinc-400">
-                        <span class="leading-relaxed break-keep" data-kor="오크숙성 쌀 위스키 ➔ 한국 최초 싱글몰트 CS ➔ 대만 농축 루비포트" data-eng="Oak-aged rice whisky ➔ Korea's first single malt CS ➔ Taiwan ruby port">오크숙성 쌀 위스키 ➔ 한국 최초 싱글몰트 CS ➔ 대만 농축 루비포트</span>
-                        <span class="px-2 py-0.5 bg-purple-950/60 text-purple-300 rounded text-[10px] font-semibold shrink-0" data-kor="매니아" data-eng="Expert">매니아</span>
-                    </div>
-                </div>
-
-                <!-- Booker's Vertical Flight -->
-                <div class="menu-entry menu-card bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 shadow-md">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-black bg-[#c5a059] px-2 py-0.5 rounded-full mr-1.5">Special</span>
-                            <h3 class="text-sm font-bold text-[#dfbe7e] inline leading-snug" data-kor="부커스 2종 버티컬 비교 코스" data-eng="Booker's Batch Comparison Flight">부커스 2종 버티컬 비교 코스</h3>
-                        </div>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">4.0</span>
-                    </div>
-                    <p class="text-xs text-zinc-200 leading-relaxed mb-2 font-sans break-keep" data-kor="부커스 2025-01E (15ml) + 부커스 2026-01E (15ml)" data-eng="Booker's 2025-01E + Booker's 2026-01E">
-                        부커스 2025-01E (15ml) + 부커스 2026-01E (15ml)
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-zinc-400">
-                        <span class="leading-relaxed break-keep" data-kor="물 한 방울 타지 않은 63도대 버번 끝판왕의 배치별 뉘앙스 비교" data-eng="Batch-to-batch comparison of the undiluted 63% bourbon king">물 한 방울 타지 않은 63도대 버번 끝판왕의 배치별 뉘앙스 비교</span>
-                        <span class="px-2 py-0.5 bg-rose-950/60 text-rose-300 rounded text-[10px] font-semibold shrink-0" data-kor="마니아 추천" data-eng="For enthusiasts">마니아 추천</span>
-                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="한국 독점 보틀, 모스카텔 주정강화 와인 캐스크가 남긴 화사하고 달콤한 캐스크 스트렝스" data-eng="Korea-exclusive cask strength bottling finished in Moscatel fortified wine casks">한국 독점 보틀, 모스카텔 주정강화 와인 캐스크가 남긴 화사하고 달콤한 캐스크 스트렝스</p>
                 </div>
             </div>
         </section>
@@ -396,7 +336,7 @@
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
                     <span data-kor="스카치 싱글몰트 - 스페이사이드" data-eng="Scotch Single Malt - Speyside">스카치 싱글몰트 - 스페이사이드</span>
                 </h2>
-                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준" data-eng="Per 40ml">40ml 기준</span>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 30ml)" data-eng="Per 40ml (some 30ml)">40ml 기준 (일부 30ml)</span>
             </div>
 
             <div class="space-y-3" id="speyside-list">
@@ -568,22 +508,10 @@
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="단 하나의 오크통에서 뽑아낸 선명하고 진한 꿀과 배" data-eng="Intense honey and pear from single oak cask">단 하나의 오크통에서 뽑아낸 선명하고 진한 꿀과 배</p>
                 </div>
 
-                <!-- BenRiach Single Cask -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="벤리악 싱글 캐스크 2008 17년 로튼 글래스 (58.4%)" data-eng="BenRiach Single Cask 2008 17 YO Rotten Glass (58.4%)">벤리악 싱글 캐스크 2008 17년 로튼 글래스 (58.4%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="모스카텔 혹스헤드 CS" data-eng="Moscatel Hogshead CS">모스카텔 혹스헤드 CS</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="독립병입" data-eng="Independent Bottling">독립병입</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="58.4% CS, 구운 복숭아와 쫀득한 토피, 바닐라 크림, 아몬드와 은은한 오크" data-eng="58.4% CS, baked peach, chewy toffee, vanilla cream, almond and gentle oak">58.4% CS, 구운 복숭아와 쫀득한 토피, 바닐라 크림, 아몬드와 은은한 오크</p>
-                </div>
                 <!-- Benromach 12 CS -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="벤로막 12년 CS" data-eng="Benromach 12 YO Cask Strength">벤로막 12년 CS</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="벤로막 12년 CS (30ml)" data-eng="Benromach 12 YO Cask Strength (30ml)">벤로막 12년 CS (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -601,7 +529,7 @@
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
                     <span data-kor="하이랜드 & 아일랜즈" data-eng="Highlands & Islands">하이랜드 & 아일랜즈</span>
                 </h2>
-                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준" data-eng="Per 40ml">40ml 기준</span>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 30ml)" data-eng="Per 40ml (some 30ml)">40ml 기준 (일부 30ml)</span>
             </div>
 
             <div class="space-y-3" id="highland-island-list">
@@ -634,7 +562,7 @@
                 <!-- Glenmorangie Signet -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌모렌지 시그넷 (46%)" data-eng="Glenmorangie Signet (46%)">글렌모렌지 시그넷 (46%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌모렌지 시그넷 (30ml) (46%)" data-eng="Glenmorangie Signet (30ml) (46%)">글렌모렌지 시그넷 (30ml) (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -692,19 +620,6 @@
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="오렌지 껍질과 진한 카카오, 쌉쌀하고 차분한 맛" data-eng="Citrus orange peel and dark cacao, stylish">오렌지 껍질과 진한 카카오, 쌉쌀하고 차분한 맛</p>
                 </div>
 
-                <!-- Signatory Royal Brackla 13 -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 로얄 브라클라 13년 (57.1%)" data-eng="Signatory Royal Brackla 13 YO (57.1%)">시그나토리 로얄 브라클라 13년 (57.1%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="올로로소 셰리 CS" data-eng="Oloroso Sherry Finish CS">올로로소 셰리 CS</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="독립병입" data-eng="Independent Bottling">독립병입</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="숨겨진 셰리 명가, 진하고 우아한 셰리 오크 캐릭터" data-eng="Cask strength IB, rich sherry oak & elegance">독립 병입 57.1% 원액, 진하고 우아한 셰리 오크 캐릭터</p>
-                </div>
-
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ ISLANDS ]</div>
                 <!-- Talisker 10 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
@@ -730,38 +645,24 @@
                     <p class="text-xs text-zinc-200 font-medium leading-relaxed break-keep" data-kor="오크니 섬의 달콤한 <span class='text-[#dfbe7e] font-bold'>헤더 꿀</span> 향 뒤에 살며시 숨은 은은한 피트 훈연" data-eng="Orkney <span class='text-[#dfbe7e] font-bold'>heather honey</span> sweetness with gentle smoke">오크니 섬의 달콤한 <span class='text-[#dfbe7e] font-bold'>헤더 꿀</span> 향 뒤에 살며시 숨은 은은한 피트 훈연</p>
                 </div>
 
-                <!-- Highland Park Seoul -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="하이랜드 파크 서울 에디션 3 (30ml) (59.6%)" data-eng="Highland Park Seoul Edition 3 (30ml) (59.6%)">하이랜드 파크 서울 에디션 3 (30ml) (59.6%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">7.0</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="1st 셰리 혹스헤드 CS" data-eng="1st Sherry Hogshead CS">1st 셰리 혹스헤드 CS</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="561병 한정" data-eng="Limited to 561 bottles.">독립병입</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="<span class='text-[#dfbe7e] font-bold'>하이랜드 파크의 마지막 국가 에디션, 19년숙성 CS, 짙은 망고향</span>" data-eng="The final Seoul Edition from Highland Park: 19yo cask strength, with rich notes of mango.">19년 한정판, 헤더 꿀과 복합적인 시나몬 스파이스, 명품 훈연</p>
-                </div>
-
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ LOWLANDS ]</div>
-                <!-- Signatory Auchentoshan 13 Amontillado -->
+                <!-- Daftmill -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 오켄토션 2013/2026 13년" data-eng="Signatory Auchentoshan 2013/2026 13 YO">시그나토리 오켄토션 2013/2026 13년</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="다프트밀 (30ml)" data-eng="Daftmill (30ml)">다프트밀 (30ml)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">4.0</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="퍼스트필 아몬티야도 셰리 피니시" data-eng="1st Fill Amontillado Sherry Finish">퍼스트필 아몬티야도 셰리 피니시</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="독립병입" data-eng="Independent Bottling">독립병입</span>
+                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="농장 증류소" data-eng="Farm Distillery">농장 증류소</span>
                     </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="로우랜드 특유의 가볍고 부드러운 질감에 아몬티야도 캐스크의 은은한 너트향과 드라이함" data-eng="Light Lowland malt finished with nutty, dry amontillado sherry">로우랜드 특유의 가볍고 부드러운 질감에 아몬티야도 캐스크의 은은한 너트향과 드라이함</p>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="직접 기른 보리로 아주 적은 양만 증류하는 로우랜드 농장 증류소, 쉽게 만나기 어려운 한 잔" data-eng="A Lowland farm distillery making tiny batches from its own barley, rarely found by the glass">직접 기른 보리로 아주 적은 양만 증류하는 로우랜드 농장 증류소, 쉽게 만나기 어려운 한 잔</p>
                 </div>
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ CAMPBELTOWN ]</div>
                 <!-- Glen Scotia 7 Campbeltown Malt Festival 2026 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026" data-eng="Glen Scotia 7 YO Campbeltown Malt Festival 2026">글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026 (30ml)" data-eng="Glen Scotia 7 YO Campbeltown Malt Festival 2026 (30ml)">글렌 스코샤 7년 캠벨타운 몰트 페스티벌 2026 (30ml)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -779,7 +680,7 @@
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
                     <span data-kor="스카치 싱글몰트 - 아일라 (피트)" data-eng="Scotch Single Malt - Islay (Peat)">스카치 싱글몰트 - 아일라 (피트)</span>
                 </h2>
-                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준" data-eng="Per 40ml">40ml 기준</span>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 30ml)" data-eng="Per 40ml (some 30ml)">40ml 기준 (일부 30ml)</span>
             </div>
 
             <div class="space-y-3" id="islay-list">
@@ -858,7 +759,7 @@
                 <!-- Laphroaig 12 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 12년 (46%)" data-eng="Laphroaig 12 YO (46%)">라프로익 12년 (46%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 12년 (30ml) (46%)" data-eng="Laphroaig 12 YO (30ml) (46%)">라프로익 12년 (30ml) (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -870,7 +771,7 @@
                 <!-- Laphroaig 15 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 15년 (46%)" data-eng="Laphroaig 15 YO (46%)">라프로익 15년 (46%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 15년 (30ml) (46%)" data-eng="Laphroaig 15 YO (30ml) (46%)">라프로익 15년 (30ml) (46%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.2</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -883,7 +784,7 @@
                 <!-- Laphroaig 10 CS Batch 16 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 16 (58.5%)" data-eng="Laphroaig 10 YO CS Batch 16 (58.5%)">라프로익 10년 CS 배치 16 (58.5%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 16 (30ml) (58.5%)" data-eng="Laphroaig 10 YO CS Batch 16 (30ml) (58.5%)">라프로익 10년 CS 배치 16 (30ml) (58.5%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -895,7 +796,7 @@
                 <!-- Laphroaig 10 CS Batch 17 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 17 (58.3%)" data-eng="Laphroaig 10 YO CS Batch 17 (58.3%)">라프로익 10년 CS 배치 17 (58.3%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="라프로익 10년 CS 배치 17 (30ml) (58.3%)" data-eng="Laphroaig 10 YO CS Batch 17 (30ml) (58.3%)">라프로익 10년 CS 배치 17 (30ml) (58.3%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -940,32 +841,6 @@
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="맑고 깨끗한 바닷바람, 가벼운 시트러스와 산뜻한 연기" data-eng="Clean, refreshing sea breeze & sweet citrusy peat">맑고 깨끗한 바닷바람, 가벼운 시트러스와 산뜻한 연기</p>
                 </div>
 
-                <!-- Signatory Caol Ila 11 -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 쿨일라 11년 (57.1%)" data-eng="Signatory Caol Ila 11 YO (57.1%)">시그나토리 쿨일라 11년 (57.1%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="디차/리차 혹스헤드 CS" data-eng="Dechar/Rechar Hogshead CS">디차/리차 혹스헤드 CS</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="독립병입" data-eng="Independent Bottling">독립병입</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="독립 병입 57.1% 원액, 강렬한 피트 펀치와 시트러스" data-eng="Cask strength IB, sea salt and citrus peat punch">독립 병입 57.1% 원액, 강렬한 피트 펀치와 시트러스</p>
-                </div>
-
-                <!-- Signatory Caol Ila 2016 10 UCF -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 2016 쿨일라 10년 UCF" data-eng="Signatory Caol Ila 2016 10 YO UCF">시그나토리 2016 쿨일라 10년 UCF</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="논칠필터 (UCF)" data-eng="Un-Chillfiltered (UCF)">논칠필터 (UCF)</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="독립병입" data-eng="Independent Bottling">독립병입</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="논칠필터링으로 살린 오일리한 질감, 맑은 아일라 피트와 시트러스" data-eng="Unfiltered oily texture with clean Islay peat and citrus">논칠필터링으로 살린 오일리한 질감, 맑은 아일라 피트와 시트러스</p>
-                </div>
-
                 <!-- Octomore 16.1 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
@@ -976,6 +851,108 @@
                         <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="100% 퍼스트필 버번 CS" data-eng="100% 1st-fill Bourbon CS">100% 퍼스트필 버번 CS</span>
                     </div>
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="세상에서 가장 피트 수치가 높은 스모키 괴물, 59.3% CS" data-eng="Peatiest monster on earth, 59.3% CS">세상에서 가장 피트 수치가 높은 스모키 괴물, 59.3% CS</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INDEPENDENT BOTTLINGS ================= -->
+        <section id="sec-indie" class="menu-section">
+            <div class="flex items-center justify-between mb-3 border-b border-[#2e221d] pb-2">
+                <h2 class="font-brand text-lg font-bold text-[#dfbe7e] flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
+                    <span data-kor="독립병입" data-eng="Independent Bottlings">독립병입</span>
+                </h2>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 30ml)" data-eng="Per 40ml (some 30ml)">40ml 기준 (일부 30ml)</span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-3 break-keep" data-kor="증류소가 아닌 병입자가 직접 고른 캐스크를 병에 담은 위스키. 같은 증류소라도 전혀 다른 얼굴을 보여줍니다" data-eng="Whiskies bottled by independent bottlers from casks they hand-picked: the same distillery, a different face.">증류소가 아닌 병입자가 직접 고른 캐스크를 병에 담은 위스키. 같은 증류소라도 전혀 다른 얼굴을 보여줍니다</p>
+
+            <div class="space-y-3">
+                <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1">[ ROTTEN GLASS ]</div>
+                <!-- BenRiach Single Cask -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="벤리악 싱글 캐스크 2008 17년 로튼 글래스 (30ml) (58.4%)" data-eng="BenRiach Single Cask 2008 17 YO Rotten Glass (30ml) (58.4%)">벤리악 싱글 캐스크 2008 17년 로튼 글래스 (30ml) (58.4%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="스페이사이드" data-eng="Speyside">스페이사이드</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="모스카텔 혹스헤드 CS" data-eng="Moscatel Hogshead CS">모스카텔 혹스헤드 CS</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="58.4% CS, 구운 복숭아와 쫀득한 토피, 바닐라 크림, 아몬드와 은은한 오크" data-eng="58.4% CS, baked peach, chewy toffee, vanilla cream, almond and gentle oak">58.4% CS, 구운 복숭아와 쫀득한 토피, 바닐라 크림, 아몬드와 은은한 오크</p>
+                </div>
+                <!-- Rotten Glass Adelphi Clynelish 10 -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="로튼 글래스 아델피 클라이넬리쉬 10년 (30ml)" data-eng="Rotten Glass Adelphi Clynelish 10 YO (30ml)">로튼 글래스 아델피 클라이넬리쉬 10년 (30ml)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="하이랜드" data-eng="Highlands">하이랜드</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="클라이넬리쉬 특유의 밀랍 같은 질감에 꿀과 시트러스, 독립병입자 아델피가 고른 캐스크" data-eng="Clynelish’s signature waxy texture with honey and citrus, a cask picked by Adelphi">클라이넬리쉬 특유의 밀랍 같은 질감에 꿀과 시트러스, 독립병입자 아델피가 고른 캐스크</p>
+                </div>
+                <!-- Rotten Glass Arran Private Sherry Cask 11 -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="로튼 글래스 아란 프라이빗 셰리 캐스크 11년 (30ml)" data-eng="Rotten Glass Arran Private Sherry Cask 11 YO (30ml)">로튼 글래스 아란 프라이빗 셰리 캐스크 11년 (30ml)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="아일랜즈 · 아란" data-eng="Islands · Arran">아일랜즈 · 아란</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="셰리 캐스크" data-eng="Sherry Cask">셰리 캐스크</span>
+                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="프라이빗 캐스크" data-eng="Private Cask">프라이빗 캐스크</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="아란 섬 증류소의 원액을 셰리 캐스크에서 11년 숙성한 프라이빗 보틀" data-eng="A private Arran bottling, aged 11 years in sherry cask">아란 섬 증류소의 원액을 셰리 캐스크에서 11년 숙성한 프라이빗 보틀</p>
+                </div>
+
+                <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ SIGNATORY ]</div>
+                <!-- Signatory Royal Brackla 13 -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 로얄 브라클라 13년 (57.1%)" data-eng="Signatory Royal Brackla 13 YO (57.1%)">시그나토리 로얄 브라클라 13년 (57.1%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="하이랜드" data-eng="Highlands">하이랜드</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="올로로소 셰리 CS" data-eng="Oloroso Sherry Finish CS">올로로소 셰리 CS</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="숨겨진 셰리 명가, 진하고 우아한 셰리 오크 캐릭터" data-eng="Cask strength IB, rich sherry oak & elegance">독립 병입 57.1% 원액, 진하고 우아한 셰리 오크 캐릭터</p>
+                </div>
+                <!-- Signatory Auchentoshan 13 Amontillado -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 오켄토션 2013/2026 13년 (30ml)" data-eng="Signatory Auchentoshan 2013/2026 13 YO (30ml)">시그나토리 오켄토션 2013/2026 13년 (30ml)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="로우랜드" data-eng="Lowlands">로우랜드</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="퍼스트필 아몬티야도 셰리 피니시" data-eng="1st Fill Amontillado Sherry Finish">퍼스트필 아몬티야도 셰리 피니시</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="로우랜드 특유의 가볍고 부드러운 질감에 아몬티야도 캐스크의 은은한 너트향과 드라이함" data-eng="Light Lowland malt finished with nutty, dry amontillado sherry">로우랜드 특유의 가볍고 부드러운 질감에 아몬티야도 캐스크의 은은한 너트향과 드라이함</p>
+                </div>
+                <!-- Signatory Caol Ila 11 -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 쿨일라 11년 (57.1%)" data-eng="Signatory Caol Ila 11 YO (57.1%)">시그나토리 쿨일라 11년 (57.1%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="아일라" data-eng="Islay">아일라</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="디차/리차 혹스헤드 CS" data-eng="Dechar/Rechar Hogshead CS">디차/리차 혹스헤드 CS</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="독립 병입 57.1% 원액, 강렬한 피트 펀치와 시트러스" data-eng="Cask strength IB, sea salt and citrus peat punch">독립 병입 57.1% 원액, 강렬한 피트 펀치와 시트러스</p>
+                </div>
+                <!-- Signatory Caol Ila 2016 10 UCF -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="시그나토리 2016 쿨일라 10년 UCF" data-eng="Signatory Caol Ila 2016 10 YO UCF">시그나토리 2016 쿨일라 10년 UCF</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#1c1513] text-zinc-300 border border-[#332620]" data-kor="아일라" data-eng="Islay">아일라</span>
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="논칠필터 (UCF)" data-eng="Un-Chillfiltered (UCF)">논칠필터 (UCF)</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="논칠필터링으로 살린 오일리한 질감, 맑은 아일라 피트와 시트러스" data-eng="Unfiltered oily texture with clean Islay peat and citrus">논칠필터링으로 살린 오일리한 질감, 맑은 아일라 피트와 시트러스</p>
                 </div>
             </div>
         </section>
@@ -1068,13 +1045,24 @@
                 <!-- Ki One CS -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="기원 Cask Strength Batch 8 (56.8%)" data-eng="KI ONE Batch 8 CS (56.8%)">기원 Cask Strength Batch 8 (56.8%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="기원 Cask Strength Batch 8 (30ml) (56.8%)" data-eng="KI ONE Batch 8 CS (30ml) (56.8%)">기원 Cask Strength Batch 8 (30ml) (56.8%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                         <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="퍼스트필 버번 CS" data-eng="1st Fill Bourbon CS">PX 셰리 쿼터 CS</span>
                     </div>
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="페일 에일 몰트 + 퍼스트필 버번 CS" data-eng="Korea's first single malt distillery's limited bottle">한국 최초 싱글몰트 증류소의 화끈한 PX 셰리 타격감과 단맛</p>
+                </div>
+                <!-- Ki One CS Batch 7 -->
+                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="기원 Cask Strength Batch 7 (30ml) (56.9%)" data-eng="KI ONE Batch 7 CS (30ml) (56.9%)">기원 Cask Strength Batch 7 (30ml) (56.9%)</span>
+                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.5</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="퍼스트필 버번 배럴 CS" data-eng="1st Fill Bourbon Barrel CS">퍼스트필 버번 배럴 CS</span>
+                    </div>
+                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="기원이 처음으로 퍼스트필 버번 배럴에서만 숙성한 배치. 달콤한 바닐라와 여름 과일, 꿀, 톡 쏘는 후추 스파이스" data-eng="Ki One's first batch aged only in first-fill bourbon barrels: sweet vanilla, summer fruit, honey and a peppery kick">기원이 처음으로 퍼스트필 버번 배럴에서만 숙성한 배치. 달콤한 바닐라와 여름 과일, 꿀, 톡 쏘는 후추 스파이스</p>
                 </div>
 
                 <div class="text-[10px] font-bold text-[#c5a059] uppercase tracking-widest pl-1 pt-2">[ BLENDED ]</div>
@@ -1090,17 +1078,6 @@
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="가장 캐주얼하고 부담 없는 고소한 보리와 오렌지 바닐라" data-eng="Approachable blended malt with smooth vanilla notes">가장 캐주얼하고 부담 없는 고소한 보리와 오렌지 바닐라</p>
                 </div>
 
-                <!-- Maltman 25 -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="몰트맨 25년 (30ml) (42%)" data-eng="Maltman 25 YO (30ml) (42%)">몰트맨 25년 (30ml) (42%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.5</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="맥캘란 , 탐듀, 글렌로시스 그리고 노스 브릿지" data-eng="Macallan, Tamdhu, Glenrothes and North British">25년 숙성 오크 캐스크</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="맥캘란 25년을 이 가격에...?" data-eng="Ultimate smoothness and calm woody depth aged 25y">오랜 세월 독병 숙성이 주는 극상의 부드러움과 우디한 중후함</p>
-                </div>
 
                 <!-- Suntory Kakubin -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
@@ -1127,18 +1104,6 @@
                     <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="원액 : 스코틀랜드, 숙성 : 프랑스 부르고뉴, 오크통 : 스페인 셰리 3개국 합작" data-eng="Old malts re-matured in Burgundy sherry casks, rich deep sweetness">여러 올드 위스키를 블렌딩해 부르고뉴 셀러의 셰리 캐스크에서 추가 숙성한 진하고 깊은 단맛</p>
                 </div>
 
-                <!-- Michel Couvreur Intravagan'za -->
-                <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
-                    <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="미쉘 쿠브어 인트라바간자 CS 모스카텔 (51%)" data-eng="Michel Couvreur Intravagan'za (51%)">미쉘 쿠브뢰 인트라바간자 (51%)</span>
-                        <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">2.0</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                        <span class="cask-badge bg-[#2a1d17] text-[#dfbe7e] border border-[#4a3428]" data-kor="모스카텔 70% & 올로로소 30%" data-eng="Moscatel 70% & Oloroso 30%">모스카텔 70% & 올로로소 30%</span>
-                        <span class="cask-badge bg-[#c5a059]/15 text-[#dfbe7e] border border-[#c5a059]/50" data-kor="한국 독점" data-eng="South Korea Exclusive">한국 독점</span>
-                    </div>
-                    <p class="text-xs text-zinc-300 font-normal leading-relaxed break-keep" data-kor="한국 독점 보틀, 모스카텔 주정강화 와인 캐스크가 남긴 화사하고 달콤한 캐스크 스트렝스" data-eng="Korea-exclusive cask strength bottling finished in Moscatel fortified wine casks">한국 독점 보틀, 모스카텔 주정강화 와인 캐스크가 남긴 화사하고 달콤한 캐스크 스트렝스</p>
-                </div>
             </div>
         </section>
 
@@ -1149,7 +1114,7 @@
                     <span class="w-2 h-2 rounded-full bg-[#c5a059] mr-2"></span>
                     <span data-kor="버번 & 기타 스피릿" data-eng="Bourbon & Others">버번 & 기타 스피릿</span>
                 </h2>
-                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준" data-eng="Per 40ml">40ml 기준</span>
+                <span class="text-[11px] text-zinc-400" data-kor="40ml 기준 (일부 30ml)" data-eng="Per 40ml (some 30ml)">40ml 기준 (일부 30ml)</span>
             </div>
 
             <div class="space-y-3" id="bourbon-etc-list">
@@ -1157,7 +1122,7 @@
                 <!-- Weller 12 -->
                 <div class="menu-entry menu-item bg-[#1a1412] border border-[#2e221d] hover:border-[#c5a059]/30 rounded-xl p-3.5 transition-all">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="웰러 12년 (45%)" data-eng="Weller 12 YO (45%)">웰러 12년 (45%)</span>
+                        <span class="whisky-link text-sm font-bold text-white hover:text-[#dfbe7e] leading-snug" data-kor="웰러 12년 (30ml) (45%)" data-eng="Weller 12 YO (30ml) (45%)">웰러 12년 (30ml) (45%)</span>
                         <span class="text-sm font-bold text-[#dfbe7e] shrink-0 ml-2">3.0</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
@@ -1414,10 +1379,6 @@
                     <span class="text-sm font-bold text-[#dfbe7e]">2.0</span>
                 </div>
                 <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
-                    <span class="text-sm font-bold text-white" data-kor="카이피리냐" data-eng="Caipirinha">카이피리냐</span>
-                    <span class="text-sm font-bold text-[#dfbe7e]">1.8</span>
-                </div>
-                <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3 flex items-center justify-between">
                     <span class="text-sm font-bold text-white" data-kor="불바디에" data-eng="Boulevardier">불바디에</span>
                     <span class="text-sm font-bold text-[#dfbe7e]">1.6</span>
                 </div>
@@ -1527,17 +1488,17 @@
                     </div>
                     <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
                         <div>
+                            <span class="text-sm font-bold text-white" data-kor="레드 와인 (글라스)" data-eng="Red Wine (glass)">레드 와인 (글라스)</span>
+                            <p class="text-xs text-zinc-400" data-kor="위스키 사이에 쉬어 가기 좋은 레드 글라스 와인" data-eng="A glass of red, a nice pause between whiskies">위스키 사이에 쉬어 가기 좋은 레드 글라스 와인</p>
+                        </div>
+                        <span class="text-sm font-bold text-[#dfbe7e]">1.0</span>
+                    </div>
+                    <div class="menu-entry bg-[#1a1412] border border-[#2e221d] rounded-xl p-3.5 flex items-center justify-between">
+                        <div>
                             <span class="text-sm font-bold text-white" data-kor="주정강화 와인 (글라스)" data-eng="Fortified Wine (glass)">주정강화 와인 (글라스)</span>
                             <p class="text-xs text-zinc-400" data-kor="고도수(19.5%) 디저트 와인" data-eng="A rich dessert wine with boosted strength and sweetness">도수와 단맛을 강화한 리치한 디저트 와인</p>
                         </div>
                         <span class="text-sm font-bold text-[#dfbe7e]">1.2</span>
-                    </div>
-                    <div class="menu-entry bg-[#1a1412] border border-[#c5a059]/40 rounded-xl p-3.5 flex items-center justify-between shadow-md">
-                        <div>
-                            <span class="text-sm font-bold text-[#dfbe7e]" data-kor="모엣 샹동 임페리얼 (바틀)" data-eng="Moët & Chandon Impérial (bottle)">모엣 샹동 임페리얼 (바틀)</span>
-                            <p class="text-xs text-zinc-300" data-kor="샴페인의 아이콘, 섬세한 기포와 완벽한 밸런스(샤도, 피노누아, 피노 뮈니에 각 33%)" data-eng="The champagne icon, fine bubbles and perfect balance">샴페인의 아이콘, 섬세한 기포와 완벽한 밸런스(샤도, 피노누아, 피노 뮈니에 각 33%)</p>
-                        </div>
-                        <span class="text-sm font-bold text-white">12.0</span>
                     </div>
                 </div>
 
